@@ -1,0 +1,139 @@
+/* Chart cards — dark glass surfaces */
+
+.chart-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart-card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+.chart-card__header {
+  margin-bottom: var(--space-4);
+}
+
+.chart-card__title {
+  margin: 0;
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.chart-card__subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-tertiary);
+}
+
+.chart-card__body {
+  min-height: var(--chart-min-height);
+  width: 100%;
+}
+
+.chart-card__footer {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-tertiary);
+}
+
+.chart-card__skeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--chart-min-height);
+  padding-top: var(--space-4);
+}
+
+.chart-card__skeleton-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 200px;
+}
+
+.chart-card__skeleton-bar {
+  flex: 1;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(168, 85, 247, 0.3) 0%,
+    rgba(34, 211, 238, 0.1) 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart-card__skeleton-bar {
+    animation: chart-bar-pulse 1.6s ease-in-out infinite;
+  }
+
+  .chart-card__skeleton-bar:nth-child(2) { animation-delay: 0.1s; }
+  .chart-card__skeleton-bar:nth-child(3) { animation-delay: 0.2s; }
+  .chart-card__skeleton-bar:nth-child(4) { animation-delay: 0.3s; }
+  .chart-card__skeleton-bar:nth-child(5) { animation-delay: 0.4s; }
+  .chart-card__skeleton-bar:nth-child(6) { animation-delay: 0.5s; }
+}
+
+@keyframes chart-bar-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.chart-card__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: var(--chart-min-height);
+  margin: 0;
+  padding: 0 var(--space-4);
+  text-align: center;
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.chart-card__empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-purple);
+  font-size: 20px;
+}
+
+/* Custom Recharts tooltip */
+.chart-tooltip {
+  background: var(--color-bg-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-control) !important;
+  padding: var(--space-3) var(--space-4) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.chart-tooltip__label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-tertiary);
+}
+
+.chart-tooltip__value {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}

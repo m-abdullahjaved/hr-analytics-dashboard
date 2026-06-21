@@ -1,0 +1,35 @@
+name: hr-analytics
+
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - hr-analytics-mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_CONTAINER_PORT}"
+    environment:
+      MONGO_URI: mongodb://mongo:${MONGO_PORT}/hr_analytics
+      FLASK_ENV: ${FLASK_ENV}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_CONTAINER_PORT}"
+    environment:
+      API_PROXY_TARGET: http://backend:${BACKEND_CONTAINER_PORT}
+      FRONTEND_CONTAINER_PORT: ${FRONTEND_CONTAINER_PORT}
+    depends_on:
+      - backend
+    env_file:
+      - .env
+
+volumes:
+  hr-analytics-mongo-data:

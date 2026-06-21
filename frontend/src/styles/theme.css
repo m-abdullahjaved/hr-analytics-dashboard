@@ -1,0 +1,118 @@
+/**
+ * Dark premium dashboard theme — inspired by modern CRM analytics UI.
+ * All components consume these tokens only.
+ */
+
+:root {
+  /* ── Surfaces ───────────────────────────────────────────── */
+  --color-bg-page: #12121e;
+  --color-bg-elevated: #16162a;
+  --color-bg-surface: #1b1b2f;
+  --color-bg-surface-hover: #22223a;
+  --color-bg-subtle: #252540;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* ── Text ───────────────────────────────────────────────── */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-text-on-accent: #ffffff;
+
+  /* ── Neon accents ───────────────────────────────────────── */
+  --color-cyan: #22d3ee;
+  --color-purple: #a855f7;
+  --color-magenta: #ec4899;
+  --color-accent: var(--color-purple);
+  --color-accent-subtle: rgba(168, 85, 247, 0.15);
+  --color-focus-ring: rgba(168, 85, 247, 0.5);
+
+  /* ── Gradients ──────────────────────────────────────────── */
+  --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --gradient-purple: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --gradient-magenta: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+  --gradient-sidebar-active: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.2));
+
+  /* ── Semantic ───────────────────────────────────────────── */
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+  --color-error-bg: rgba(248, 113, 113, 0.1);
+  --color-error-border: rgba(248, 113, 113, 0.3);
+  --color-error-text: #fca5a5;
+
+  /* ── Chart palette ──────────────────────────────────────── */
+  --chart-1: #22d3ee;
+  --chart-2: #a855f7;
+  --chart-3: #ec4899;
+  --chart-4: #6366f1;
+  --chart-5: #14b8a6;
+  --chart-6: #64748b;
+  --chart-grid: rgba(255, 255, 255, 0.06);
+
+  /* ── Sidebar ────────────────────────────────────────────── */
+  --color-sidebar-bg: #12121e;
+  --color-sidebar-section: #ec4899;
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-text-active: #f8fafc;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.05);
+
+  /* ── Spacing ────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ── Radius ─────────────────────────────────────────────── */
+  --radius-shell: 24px;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  /* ── Elevation ──────────────────────────────────────────── */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-glow-cyan: 0 4px 24px rgba(34, 211, 238, 0.2);
+  --shadow-glow-purple: 0 4px 24px rgba(168, 85, 247, 0.25);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --duration-fast: 120ms;
+  --duration-standard: 150ms;
+  --ease-standard: ease;
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-caption: 12px;
+  --font-size-body: 14px;
+  --font-size-label: 11px;
+  --font-size-section: 16px;
+  --font-size-page: 26px;
+  --font-size-kpi: 36px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-body: 1.55;
+  --line-height-tight: 1.2;
+  --letter-spacing-label: 0.08em;
+  --letter-spacing-heading: -0.02em;
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --sidebar-width: 220px;
+  --content-max-width: 1400px;
+  --chart-min-height: 260px;
+
+  /* Legacy aliases */
+  --text: var(--color-text-secondary);
+  --text-heading: var(--color-text-primary);
+  --bg: var(--color-bg-page);
+  --surface: var(--color-bg-surface);
+  --border: var(--color-border);
+  --accent: var(--color-accent);
+  --sidebar-bg: var(--color-sidebar-bg);
+  --sidebar-text: var(--color-sidebar-text);
+  --sidebar-active: var(--color-purple);
+  --shadow: var(--shadow-card);
+}
